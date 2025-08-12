@@ -18,19 +18,29 @@ async function writeData(data) {
 router.get('/', async (req, res, next) => {
   try {
     const data = await readData();
-    const { limit, q } = req.query;
-    let results = data;
+    const { q = '', page = '1', limit = '10' } = req.query;
 
+    // Filter by search (if exists)
+    let filtered = data;
     if (q) {
-      // Simple substring search (sub‑optimal)
-      results = results.filter(item => item.name.toLowerCase().includes(q.toLowerCase()));
+      const qLower = q.toLowerCase();
+      filtered = filtered.filter(item => item.name.toLowerCase().includes(qLower));
     }
 
-    if (limit) {
-      results = results.slice(0, parseInt(limit));
-    }
+    // Pagination
+    const pageNum = parseInt(page, 10);
+    const limitNum = parseInt(limit, 10);
+    const startIndex = (pageNum - 1) * limitNum;
+    const endIndex = startIndex + limitNum;
 
-    res.json(results);
+    const paginatedItems = filtered.slice(startIndex, endIndex);
+
+    res.json({
+      total: filtered.length,
+      page: pageNum,
+      limit: limitNum,
+      items: paginatedItems
+    });
   } catch (err) {
     next(err);
   }
@@ -48,6 +58,9 @@ router.get('/:id', async (req, res, next) => {
     }
     res.json(item);
   } catch (err) {
+    console.error(err);
+        console.log(res.status);
+
     next(err);
   }
 });

@@ -3,11 +3,11 @@ const fs = require('fs');
 const fsPromises = require('fs').promises;
 const path = require('path');
 const router = express.Router();
-const DATA_PATH = path.join(__dirname, '../../data/items.json');
+const DATA_PATH = path.join(__dirname, '../../../data/items.json');
 
 let cachedStats = null;
 let cacheTimestamp = 0;
-
+console.log('DATA_PATH', DATA_PATH);
 // Listen for file changes to invalidate cache
 fs.watch(DATA_PATH, (eventType) => {
   if (eventType === 'change') {

@@ -7,8 +7,8 @@ import { DataProvider } from '../state/DataContext';
 function App() {
   return (
     <DataProvider>
-      <nav style={{padding: 16, borderBottom: '1px solid #ddd'}}>
-        <Link to="/">Items</Link>
+      <nav style={{paddingTop: 20, paddingBottom: 20, borderBottom: '1px solid #ccc', textAlign: "center"}}>
+        <Link className='header-link' to="/">Items</Link>
       </nav>
       <Routes>
         <Route path="/" element={<Items />} />
